@@ -106,6 +106,28 @@ The project is planned across **6 Agile Sprints (13 User Stories / 49 Story Poin
 
 ---
 
+## Reconstructed Salesforce DX Metadata
+
+> **Note**: The original repository contained only the project documentation (`Revolutionizing Agriculture with AgriEdge.docx`), demo video (`Project_Demo_Compressed.mp4`), and `README.md`. The Salesforce DX project under `force-app/` and `manifest/package.xml` was reconstructed from those verified documented requirements.
+
+```mermaid
+erDiagram
+    AGRI_CUSTOMER__C ||--o{ AGRI_ORDER__C : "places"
+    AGRI_PRODUCT__C ||--o{ AGRI_ORDER__C : "ordered in"
+    AGRI_PRODUCT__C ||--o{ AGRI_INVENTORY__C : "tracked by"
+    AGRI_ORDER__C ||--o{ AGRI_PAYMENT__C : "paid via"
+    AGRI_ORDER__C ||--o{ AGRI_DELIVERY__C : "fulfilled by"
+```
+
+- **Custom Objects & Validation Rules**: `Agri_Customer__c`, `Agri_Product__c`, `Agri_Inventory__c` (`Non_Negative_Stock`), `Agri_Order__c` (`Positive_Order_Quantity`), `Agri_Payment__c`, `Agri_Delivery__c`.
+- **Apex & Triggers (Bulk-Safe)**: `AgriOrderService.cls`, `AgriOrderTrigger.trigger`, `AgriOrderServiceTest.cls`.
+- **Flow Automation**: `Agri_Order_Low_Stock_Notification.flow-meta.xml`.
+- **Lightning Web Component**: `lwc/agriOrderDashboard`.
+- **Permission Sets**: `AgriEdge_Order_Executive`, `AgriEdge_Inventory_Manager`.
+- **Deployment Guide**: See [DEPLOYMENT.md](./DEPLOYMENT.md).
+
+---
+
 ## Repository Contents
 
 - [`Revolutionizing Agriculture with AgriEdge.docx`](./Revolutionizing%20Agriculture%20with%20AgriEdge.docx) — Full Salesforce CRM project documentation covering ideation, empathy mapping, customer journey, requirements, DFD, architecture, sprint backlog, and development milestones.

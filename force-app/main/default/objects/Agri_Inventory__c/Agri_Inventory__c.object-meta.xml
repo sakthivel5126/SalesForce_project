@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <label>Agri Inventory</label>
+    <pluralLabel>Agri Inventories</pluralLabel>
+    <nameField>
+        <displayFormat>INV-{0000}</displayFormat>
+        <label>Inventory Number</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <sharingModel>ReadWrite</sharingModel>
+    <fields>
+        <fullName>Product__c</fullName>
+        <label>Product</label>
+        <type>Lookup</type>
+        <referenceTo>Agri_Product__c</referenceTo>
+        <relationshipLabel>Inventories</relationshipLabel>
+        <relationshipName>Inventories</relationshipName>
+        <required>true</required>
+    </fields>
+    <fields>
+        <fullName>Available_Quantity__c</fullName>
+        <label>Available Quantity</label>
+        <type>Number</type>
+        <precision>10</precision>
+        <scale>0</scale>
+        <required>true</required>
+    </fields>
+    <fields>
+        <fullName>Reorder_Level__c</fullName>
+        <label>Reorder Level</label>
+        <type>Number</type>
+        <precision>10</precision>
+        <scale>0</scale>
+        <defaultValue>10</defaultValue>
+    </fields>
+    <fields>
+        <fullName>Is_Low_Stock__c</fullName>
+        <label>Is Low Stock</label>
+        <type>Checkbox</type>
+        <formula>Available_Quantity__c &lt;= Reorder_Level__c</formula>
+    </fields>
+    <validationRules>
+        <fullName>Non_Negative_Stock</fullName>
+        <active>true</active>
+        <errorConditionFormula>Available_Quantity__c &lt; 0</errorConditionFormula>
+        <errorMessage>Available quantity cannot be negative.</errorMessage>
+    </validationRules>
+</CustomObject>

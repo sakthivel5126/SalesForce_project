@@ -1,0 +1,9 @@
+.sf/
+.sfdx/
+.localdevserver/
+.env
+.env.*
+node_modules/
+coverage/
+.DS_Store
+Thumbs.db
