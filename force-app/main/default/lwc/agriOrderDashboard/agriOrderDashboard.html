@@ -1,0 +1,17 @@
+<template>
+    <lightning-card title="AgriEdge Order Summary" icon-name="standard:orders">
+        <div class="slds-p-around_medium">
+            <template if:true={rows.length}>
+                <lightning-datatable
+                    key-field="status"
+                    data={rows}
+                    columns={columns}
+                    hide-checkbox-column>
+                </lightning-datatable>
+            </template>
+            <template if:false={rows.length}>
+                <p class="slds-text-color_weak">No agricultural orders recorded yet.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

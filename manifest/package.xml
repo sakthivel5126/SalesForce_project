@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <types>
+        <members>AgriOrderService</members>
+        <members>AgriOrderServiceTest</members>
+        <name>ApexClass</name>
+    </types>
+    <types>
+        <members>AgriOrderTrigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    <types>
+        <members>Agri_Customer__c</members>
+        <members>Agri_Product__c</members>
+        <members>Agri_Inventory__c</members>
+        <members>Agri_Order__c</members>
+        <members>Agri_Payment__c</members>
+        <members>Agri_Delivery__c</members>
+        <name>CustomObject</name>
+    </types>
+    <types>
+        <members>Agri_Order_Low_Stock_Notification</members>
+        <name>Flow</name>
+    </types>
+    <types>
+        <members>agriOrderDashboard</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
+        <members>AgriEdge_Order_Executive</members>
+        <members>AgriEdge_Inventory_Manager</members>
+        <name>PermissionSet</name>
+    </types>
+    <version>62.0</version>
+</Package>
